@@ -30,7 +30,6 @@ should be separately installed.
 ## Notes
 
 - Currently tested with avr-gcc 15.2.0, binutils 2.45, avr-libc 2.2.1.
-- N.B. Port discovery is only available on linux and macosx.
 
 
 ## Build
@@ -83,11 +82,10 @@ Note that:
 - The m/mcu option is required. A complete list of supported microcontrollers 
 can be obtained with the ```-s``` flag.
 - The frequency defaults to 16MHz if not specified.
-- If no prog string is provided, no ```flash*``` nimble targets will be 
-generated.
+- If no prog string is provided, no ```flash*``` tasks will be generated.
 
 You can also specify devices, that avrman may know about. In that case it will 
-take care of mostly everything by itself (and even of port discovery):
+take care of mostly everything by itself (even port discovery):
 
 ```bash
 avrman init --device:uno test_arduino
