@@ -161,11 +161,10 @@ proc init(cmd_str: string): bool =
   try:
     var dev = default(Device)
 
-    if not device.is_supported(norm_dev):
-      printError "the passed device is not supported"
-      return false
-
     if norm_dev != "":
+      if not device.is_supported(norm_dev):
+        printError "the passed device is not supported"
+        return false
       dev = get_device(norm_dev)
 
     if program != "": dev.protocol = program
