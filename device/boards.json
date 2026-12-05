@@ -1,17 +1,21 @@
 [
   {
     "name": "Yun",
+    "full_name": "Arduino Yún",
+    "board": "yun",
+    "variant": "",
     "protocol": "avr109",
     "speed": 57600,
     "mcu": "atmega32u4",
     "dis_flush": true,
     "frequency": 16000000,
+    "touch_1200": true,
     "id_map": {
-      "0x2A03": [
-        "0x8041",
-        "0x0041"
-      ],
       "0x2341": [
+        "0x0041",
+        "0x8041"
+      ],
+      "0x2A03": [
         "0x0041",
         "0x8041"
       ]
@@ -19,30 +23,38 @@
   },
   {
     "name": "UNO",
+    "full_name": "Arduino UNO",
+    "board": "uno",
+    "variant": "",
     "protocol": "arduino",
     "speed": 115200,
     "mcu": "atmega328p",
     "dis_flush": false,
     "frequency": 16000000,
+    "touch_1200": false,
     "id_map": {
+      "0x2341": [
+        "0x0043",
+        "0x0001",
+        "0x0243",
+        "0x006A"
+      ],
       "0x2A03": [
         "0x0043"
-      ],
-      "0x2341": [
-        "0x006A",
-        "0x0243",
-        "0x0043",
-        "0x0001"
       ]
     }
   },
   {
     "name": "UNOMini",
+    "full_name": "Arduino UNO Mini",
+    "board": "unomini",
+    "variant": "",
     "protocol": "arduino",
     "speed": 115200,
     "mcu": "atmega328p",
     "dis_flush": false,
     "frequency": 16000000,
+    "touch_1200": false,
     "id_map": {
       "0x2341": [
         "0x0062"
@@ -50,20 +62,134 @@
     }
   },
   {
+    "name": "Duemilanove",
+    "full_name": "Arduino Duemilanove or Diecimila w/ ATmega328P",
+    "board": "diecimila",
+    "variant": "atmega328",
+    "protocol": "arduino",
+    "speed": 57600,
+    "mcu": "atmega328p",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "Duemilanove-atmega168",
+    "full_name": "Arduino Duemilanove or Diecimila w/ ATmega168",
+    "board": "diecimila",
+    "variant": "atmega168",
+    "protocol": "arduino",
+    "speed": 19200,
+    "mcu": "atmega168",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "Nano",
+    "full_name": "Arduino Nano w/ ATmega328P",
+    "board": "nano",
+    "variant": "atmega328",
+    "protocol": "arduino",
+    "speed": 115200,
+    "mcu": "atmega328p",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {
+      "0x0403": [
+        "0x6001"
+      ],
+      "0x1A86": [
+        "0x7523"
+      ]
+    }
+  },
+  {
+    "name": "Nano-atmega328old",
+    "full_name": "Arduino Nano w/ ATmega328P (Old Bootloader)",
+    "board": "nano",
+    "variant": "atmega328old",
+    "protocol": "arduino",
+    "speed": 57600,
+    "mcu": "atmega328p",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {
+      "0x0403": [
+        "0x6001"
+      ],
+      "0x1A86": [
+        "0x7523"
+      ]
+    }
+  },
+  {
+    "name": "Nano-atmega168",
+    "full_name": "Arduino Nano w/ ATmega168",
+    "board": "nano",
+    "variant": "atmega168",
+    "protocol": "arduino",
+    "speed": 19200,
+    "mcu": "atmega168",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {
+      "0x0403": [
+        "0x6001"
+      ],
+      "0x1A86": [
+        "0x7523"
+      ]
+    }
+  },
+  {
     "name": "Mega",
-    "protocol": "stk500v2",
+    "full_name": "Arduino Mega or Mega 2560 w/ ATmega2560 (Mega 2560)",
+    "board": "mega",
+    "variant": "atmega2560",
+    "protocol": "wiring",
     "speed": 115200,
     "mcu": "atmega2560",
-    "dis_flush": true,
+    "dis_flush": false,
     "frequency": 16000000,
+    "touch_1200": false,
     "id_map": {
-      "0x2A03": [
-        "0x0042",
-        "0x0010"
-      ],
       "0x2341": [
+        "0x0010",
+        "0x0042",
         "0x0210",
-        "0x0242",
+        "0x0242"
+      ],
+      "0x2A03": [
+        "0x0010",
+        "0x0042"
+      ]
+    }
+  },
+  {
+    "name": "Mega-atmega1280",
+    "full_name": "Arduino Mega or Mega 2560 w/ ATmega1280",
+    "board": "mega",
+    "variant": "atmega1280",
+    "protocol": "arduino",
+    "speed": 57600,
+    "mcu": "atmega1280",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {
+      "0x2341": [
+        "0x0010",
+        "0x0042",
+        "0x0210",
+        "0x0242"
+      ],
+      "0x2A03": [
         "0x0010",
         "0x0042"
       ]
@@ -71,35 +197,43 @@
   },
   {
     "name": "MegaADK",
+    "full_name": "Arduino Mega ADK",
+    "board": "megaADK",
+    "variant": "",
     "protocol": "wiring",
     "speed": 115200,
     "mcu": "atmega2560",
     "dis_flush": false,
     "frequency": 16000000,
+    "touch_1200": false,
     "id_map": {
-      "0x2A03": [
-        "0x0044",
-        "0x003f"
-      ],
       "0x2341": [
-        "0x003f",
+        "0x003F",
+        "0x0044"
+      ],
+      "0x2A03": [
+        "0x003F",
         "0x0044"
       ]
     }
   },
   {
     "name": "Leonardo",
+    "full_name": "Arduino Leonardo",
+    "board": "leonardo",
+    "variant": "",
     "protocol": "avr109",
     "speed": 57600,
     "mcu": "atmega32u4",
     "dis_flush": true,
     "frequency": 16000000,
+    "touch_1200": true,
     "id_map": {
-      "0x2A03": [
-        "0x8036",
-        "0x0036"
-      ],
       "0x2341": [
+        "0x0036",
+        "0x8036"
+      ],
+      "0x2A03": [
         "0x0036",
         "0x8036"
       ]
@@ -107,13 +241,17 @@
   },
   {
     "name": "LeonardoETH",
+    "full_name": "Arduino Leonardo ETH",
+    "board": "leonardoeth",
+    "variant": "",
     "protocol": "avr109",
     "speed": 57600,
     "mcu": "atmega32u4",
     "dis_flush": true,
     "frequency": 16000000,
+    "touch_1200": true,
     "id_map": {
-      "0x2a03": [
+      "0x2A03": [
         "0x0040",
         "0x8040"
       ]
@@ -121,19 +259,23 @@
   },
   {
     "name": "Micro",
+    "full_name": "Arduino Micro",
+    "board": "micro",
+    "variant": "",
     "protocol": "avr109",
     "speed": 57600,
     "mcu": "atmega32u4",
     "dis_flush": true,
     "frequency": 16000000,
+    "touch_1200": true,
     "id_map": {
-      "0x2A03": [
-        "0x8037",
-        "0x0037"
-      ],
       "0x2341": [
+        "0x0037",
+        "0x8037",
         "0x0237",
-        "0x8237",
+        "0x8237"
+      ],
+      "0x2A03": [
         "0x0037",
         "0x8037"
       ]
@@ -141,29 +283,115 @@
   },
   {
     "name": "Esplora",
+    "full_name": "Arduino Esplora",
+    "board": "esplora",
+    "variant": "",
     "protocol": "avr109",
     "speed": 57600,
     "mcu": "atmega32u4",
     "dis_flush": true,
     "frequency": 16000000,
+    "touch_1200": true,
     "id_map": {
-      "0x2A03": [
-        "0x803C",
-        "0x003C"
-      ],
       "0x2341": [
+        "0x003C",
+        "0x803C"
+      ],
+      "0x2A03": [
         "0x003C",
         "0x803C"
       ]
     }
   },
   {
-    "name": "LilyPadUSB",
+    "name": "Mini",
+    "full_name": "Arduino Mini w/ ATmega328P",
+    "board": "mini",
+    "variant": "atmega328",
+    "protocol": "arduino",
+    "speed": 115200,
+    "mcu": "atmega328p",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "Mini-atmega168",
+    "full_name": "Arduino Mini w/ ATmega168",
+    "board": "mini",
+    "variant": "atmega168",
+    "protocol": "arduino",
+    "speed": 19200,
+    "mcu": "atmega168",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "Ethernet",
+    "full_name": "Arduino Ethernet",
+    "board": "ethernet",
+    "variant": "",
+    "protocol": "arduino",
+    "speed": 115200,
+    "mcu": "atmega328p",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "Fio",
+    "full_name": "Arduino Fio",
+    "board": "fio",
+    "variant": "",
+    "protocol": "arduino",
+    "speed": 57600,
+    "mcu": "atmega328p",
+    "dis_flush": false,
+    "frequency": 8000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "BT",
+    "full_name": "Arduino BT w/ ATmega328P",
+    "board": "bt",
+    "variant": "atmega328",
+    "protocol": "arduino",
+    "speed": 19200,
+    "mcu": "atmega328p",
+    "dis_flush": true,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "BT-atmega168",
+    "full_name": "Arduino BT w/ ATmega168",
+    "board": "bt",
+    "variant": "atmega168",
+    "protocol": "arduino",
+    "speed": 19200,
+    "mcu": "atmega168",
+    "dis_flush": true,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "LilyPadArduinoUSB",
+    "full_name": "LilyPad Arduino USB",
+    "board": "LilyPadUSB",
+    "variant": "",
     "protocol": "avr109",
     "speed": 57600,
     "mcu": "atmega32u4",
     "dis_flush": true,
     "frequency": 8000000,
+    "touch_1200": true,
     "id_map": {
       "0x1B4F": [
         "0x9207",
@@ -172,18 +400,126 @@
     }
   },
   {
+    "name": "LilyPadArduino",
+    "full_name": "LilyPad Arduino w/ ATmega328P",
+    "board": "lilypad",
+    "variant": "atmega328",
+    "protocol": "arduino",
+    "speed": 57600,
+    "mcu": "atmega328p",
+    "dis_flush": false,
+    "frequency": 8000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "LilyPadArduino-atmega168",
+    "full_name": "LilyPad Arduino w/ ATmega168",
+    "board": "lilypad",
+    "variant": "atmega168",
+    "protocol": "arduino",
+    "speed": 19200,
+    "mcu": "atmega168",
+    "dis_flush": false,
+    "frequency": 8000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "Pro",
+    "full_name": "Arduino Pro or Pro Mini w/ ATmega328P (5V, 16 MHz)",
+    "board": "pro",
+    "variant": "16MHzatmega328",
+    "protocol": "arduino",
+    "speed": 57600,
+    "mcu": "atmega328p",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "Pro-8MHzatmega328",
+    "full_name": "Arduino Pro or Pro Mini w/ ATmega328P (3.3V, 8 MHz)",
+    "board": "pro",
+    "variant": "8MHzatmega328",
+    "protocol": "arduino",
+    "speed": 57600,
+    "mcu": "atmega328p",
+    "dis_flush": false,
+    "frequency": 8000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "Pro-16MHzatmega168",
+    "full_name": "Arduino Pro or Pro Mini w/ ATmega168 (5V, 16 MHz)",
+    "board": "pro",
+    "variant": "16MHzatmega168",
+    "protocol": "arduino",
+    "speed": 19200,
+    "mcu": "atmega168",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "Pro-8MHzatmega168",
+    "full_name": "Arduino Pro or Pro Mini w/ ATmega168 (3.3V, 8 MHz)",
+    "board": "pro",
+    "variant": "8MHzatmega168",
+    "protocol": "arduino",
+    "speed": 19200,
+    "mcu": "atmega168",
+    "dis_flush": false,
+    "frequency": 8000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "NG",
+    "full_name": "Arduino NG or older w/ ATmega168",
+    "board": "atmegang",
+    "variant": "atmega168",
+    "protocol": "arduino",
+    "speed": 19200,
+    "mcu": "atmega168",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
+    "name": "NG-atmega8",
+    "full_name": "Arduino NG or older w/ ATmega8",
+    "board": "atmegang",
+    "variant": "atmega8",
+    "protocol": "arduino",
+    "speed": 19200,
+    "mcu": "atmega8",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {}
+  },
+  {
     "name": "RobotControl",
+    "full_name": "Arduino Robot Control",
+    "board": "robotControl",
+    "variant": "",
     "protocol": "avr109",
     "speed": 57600,
     "mcu": "atmega32u4",
-    "frequency": 16000000,
     "dis_flush": true,
+    "frequency": 16000000,
+    "touch_1200": true,
     "id_map": {
-      "0x2A03": [
-        "0x8038",
-        "0x0038"
-      ],
       "0x2341": [
+        "0x0038",
+        "0x8038"
+      ],
+      "0x2A03": [
         "0x0038",
         "0x8038"
       ]
@@ -191,17 +527,21 @@
   },
   {
     "name": "RobotMotor",
+    "full_name": "Arduino Robot Motor",
+    "board": "robotMotor",
+    "variant": "",
     "protocol": "avr109",
     "speed": 57600,
     "mcu": "atmega32u4",
     "dis_flush": true,
     "frequency": 16000000,
+    "touch_1200": true,
     "id_map": {
-      "0x2A03": [
-        "0x8039",
-        "0x0039"
-      ],
       "0x2341": [
+        "0x0039",
+        "0x8039"
+      ],
+      "0x2A03": [
         "0x0039",
         "0x8039"
       ]
@@ -209,24 +549,32 @@
   },
   {
     "name": "Gemma",
+    "full_name": "Arduino Gemma",
+    "board": "gemma",
+    "variant": "",
     "protocol": "",
-    "speed": "",
+    "speed": 0,
     "mcu": "attiny85",
     "dis_flush": false,
     "frequency": 8000000,
+    "touch_1200": false,
     "id_map": {
       "0x2341": [
-        "0x0c9f"
+        "0x0C9F"
       ]
     }
   },
   {
-    "name": "CircuitPlayground",
+    "name": "AdafruitCircuitPlayground",
+    "full_name": "Adafruit Circuit Playground",
+    "board": "circuitplay32u4cat",
+    "variant": "",
     "protocol": "avr109",
     "speed": 57600,
     "mcu": "atmega32u4",
     "dis_flush": true,
     "frequency": 8000000,
+    "touch_1200": true,
     "id_map": {
       "0x239A": [
         "0x8011"
@@ -235,13 +583,17 @@
   },
   {
     "name": "YunMini",
+    "full_name": "Arduino Yún Mini",
+    "board": "yunmini",
+    "variant": "",
     "protocol": "avr109",
     "speed": 57600,
     "mcu": "atmega32u4",
     "dis_flush": true,
     "frequency": 16000000,
+    "touch_1200": true,
     "id_map": {
-      "0x2a03": [
+      "0x2A03": [
         "0x0050",
         "0x8050"
       ]
@@ -249,13 +601,17 @@
   },
   {
     "name": "Industrial101",
+    "full_name": "Arduino Industrial 101",
+    "board": "chiwawa",
+    "variant": "",
     "protocol": "avr109",
     "speed": 57600,
     "mcu": "atmega32u4",
-    "frequency": 16000000,
     "dis_flush": true,
+    "frequency": 16000000,
+    "touch_1200": true,
     "id_map": {
-      "0x2a03": [
+      "0x2A03": [
         "0x0056",
         "0x8056"
       ]
@@ -263,13 +619,17 @@
   },
   {
     "name": "LininoOne",
+    "full_name": "Linino One",
+    "board": "one",
+    "variant": "",
     "protocol": "avr109",
     "speed": 57600,
     "mcu": "atmega32u4",
     "dis_flush": true,
     "frequency": 16000000,
+    "touch_1200": true,
     "id_map": {
-      "0x2a03": [
+      "0x2A03": [
         "0x0001",
         "0x8001"
       ]
@@ -277,14 +637,52 @@
   },
   {
     "name": "UNOWiFi",
+    "full_name": "Arduino UNO WiFi",
+    "board": "unowifi",
+    "variant": "",
     "protocol": "arduino",
     "speed": 115200,
     "mcu": "atmega328p",
     "dis_flush": false,
     "frequency": 16000000,
+    "touch_1200": false,
     "id_map": {
       "0x2A03": [
         "0x0057"
+      ]
+    }
+  },
+  {
+    "name": "UNOWiFiRev2",
+    "full_name": "Arduino UNO WiFi Rev2",
+    "board": "uno2018",
+    "variant": "",
+    "protocol": "xplainedmini_updi",
+    "speed": 115200,
+    "mcu": "atmega4809",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": false,
+    "id_map": {
+      "0x03EB": [
+        "0x2145"
+      ]
+    }
+  },
+  {
+    "name": "NanoEvery",
+    "full_name": "Arduino Nano Every",
+    "board": "nona4809",
+    "variant": "",
+    "protocol": "jtag2updi",
+    "speed": 115200,
+    "mcu": "atmega4809",
+    "dis_flush": false,
+    "frequency": 16000000,
+    "touch_1200": true,
+    "id_map": {
+      "0x2341": [
+        "0x0058"
       ]
     }
   }
