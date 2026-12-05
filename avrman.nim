@@ -69,10 +69,12 @@ simple read/write operations.
 
 Options:
   -f, --flash     flashes a file (hex or elf) onto the specified device
+  -l, --list      list supported devices that are currently connected to this
+                  machine
   -p, --port      retrieves the port associated to the specified device
-  -l, --list      list the names of the supported devices to be retrieved with
-                  the port option
   -h, --help      shows this help message
+  -s, --supported list the names of the supported devices to be retrieved with
+                  the port option
 """
 
 
@@ -81,6 +83,11 @@ proc printError(msg: string) =
     stderr.writeLine msg
   except IOError:
     discard
+
+proc printConnected() = 
+  echo "supported and connected devices:"
+  for (name, port) in list_connected():
+    echo &"\t{name}: {port}"
 
 
 proc init(cmd_str: string): bool =
@@ -277,13 +284,13 @@ proc device(cmd_str: string): bool =
     return false
 
   var
-    port      = false
     flash     = ""
     devstr    = ""
+    port      = false
     pi = initOptParser(
       cmd_str,
-      shortNoVal = {'l', 'p', 'h'},
-      longNoVal = @["list", "port", "help"]
+      shortNoVal = {'h', 'l', 's', 'p'},
+      longNoVal = @["help", "list", "supported", "port"]
     )
 
   for kind, opt, val in getopt(pi):
@@ -294,8 +301,9 @@ proc device(cmd_str: string): bool =
       case opt
       of "flash":  flash = val
       of "port":   port  = true
-      of "list":   echo supported_names_str; return true
-      of "help":   echo device_usage; return true
+      of "list":        print_connected();        return true
+      of "supported":   echo supported_names_str; return true
+      of "help":        echo device_usage;        return true
       else:
         echo "Unsupported long option $#" % opt
         return false
@@ -303,8 +311,9 @@ proc device(cmd_str: string): bool =
       case opt
       of "f": flash = val
       of "p": port  = true
-      of "l": echo supported_names_str; return true
-      of "h": echo device_usage; return true
+      of "l": print_connected();        return true
+      of "s": echo supported_names_str; return true
+      of "h": echo device_usage;        return true
       else:
         echo "Unsupported short option $#" % opt
         return false
@@ -327,18 +336,21 @@ proc device(cmd_str: string): bool =
 
     if flash != "":
       device.program_device(flash)
-    elif port:
-      if  port_name == "":
+      return true
+
+    if port:
+      if port_name == "":
         printError fmt"no connected device for '{devstr}'"
         return false
       echo port_name
-    else:
-      let curr_pstr = device.generate_progstr(port_name)
-      let port_str  = if port_name == "": "not connected" else: port_name
-      echo fmt """{device.name}
-      port:        {port_str}
-      prog_string: {curr_pstr}
-      """
+      return true
+
+    let curr_pstr = device.generate_progstr(port_name)
+    let port_str  = if port_name == "": "not connected" else: port_name
+    echo fmt """{device.name}
+    port:        {port_str}
+    prog_string: {curr_pstr}
+    """
   except ValueError as ve:
     stderr.write_line(ve.msg)
   except CatchableError:

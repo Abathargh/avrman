@@ -199,6 +199,18 @@ proc get_device*(dev_name: string): Device =
   devices[name]
 
 
+proc list_connected*(): seq[tuple[dev: string, port: string]] =
+  ## Returns a list of supported devices among the ones currently connected to
+  ## the machine, together with their ports.
+  let connected = enumerate_serial_devices().toSeq()
+  for name in supported_names:
+    let dev = devices[name]
+    for port in connected:
+      let (vid, pid) = get_vid_pid(port)
+      if vid in dev.ids and pid in dev.ids[vid]:
+        result.add (dev.name, port)
+
+
 proc program_device*(dev: Device, fw_path: string) =
   ## Programs the passed firmware on the specified device, if found.
   if not file_exists(fw_path):
