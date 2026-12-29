@@ -1,5 +1,6 @@
 /nimclipboard
 /scripts
+/deps
 /.nimcache
 /.vscode
 /.idea
@@ -10,6 +11,7 @@
 avrman
 nimble.develop
 nimble.paths
+nim.cfg
 
 /tests/*
 !/tests/*.nim
