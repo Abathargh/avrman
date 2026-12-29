@@ -170,6 +170,11 @@ proc init(cmd_str: string): bool =
         return false
       dev = get_device(norm_dev)
 
+    if mcu == "" and dev.mcu == "":
+      printError "an mcu must be specified either via -m/--mcu or through a " &
+                 "device via -d/--device"
+      return false
+
     if program != "": dev.protocol = program
     if mcu     != "": dev.mcu = mcu
 
