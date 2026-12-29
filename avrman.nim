@@ -71,6 +71,9 @@ Options:
   -f, --flash     flashes a file (hex or elf) onto the specified device
   -l, --list      list supported devices that are currently connected to this
                   machine
+  -t, --touch     opens and closes the port tied to the passed device at the
+                  specified baud rate, as some devices may need this to switch
+                  to programming mode
   -p, --port      retrieves the port associated to the specified device
   -h, --help      shows this help message
   -s, --supported list the names of the supported devices to be retrieved with
@@ -285,6 +288,7 @@ proc device(cmd_str: string): bool =
   var
     flash     = ""
     devstr    = ""
+    touch     = ""
     port      = false
     pi = initOptParser(
       cmd_str,
@@ -299,6 +303,7 @@ proc device(cmd_str: string): bool =
     of cmdLongOption:
       case opt
       of "flash":  flash = val
+      of "touch":  touch = val
       of "port":   port  = true
       of "list":        print_connected();        return true
       of "supported":   echo supported_names_str; return true
@@ -309,6 +314,7 @@ proc device(cmd_str: string): bool =
     of cmdShortOption:
       case opt
       of "f": flash = val
+      of "t": touch = val
       of "p": port  = true
       of "l": print_connected();        return true
       of "s": echo supported_names_str; return true
@@ -342,6 +348,14 @@ proc device(cmd_str: string): bool =
         printError fmt"no connected device for '{devstr}'"
         return false
       echo port_name
+      return true
+
+    if touch != "":
+      if port_name == "":
+        printError fmt"no connected device for '{devstr}'"
+        return false
+      let baud = touch.parseInt().int32
+      touch_reset(port_name, baud)
       return true
 
     let curr_pstr = device.generate_progstr(port_name)
