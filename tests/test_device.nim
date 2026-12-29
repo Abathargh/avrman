@@ -5,7 +5,7 @@ suite "device tests":
   test "generate progstring":
     let dev1  = Device(mcu: "atmega328p", protocol: "arduino")
     let prog1 = dev1.generate_progstr()
-    check(prog1 == "-c arduino -p atmega328p -P \" & dev_port & \"")
+    check(prog1 == "-c arduino -p atmega328p -P \" & dev_port &\n       fmt\"")
 
     let dev2  = Device(mcu: "atmega328p", protocol: "arduino")
     let prog2 = dev2.generate_progstr("/dev/ttyMOCK")
