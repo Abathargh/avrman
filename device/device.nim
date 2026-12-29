@@ -7,6 +7,8 @@
 import std/[json, os, osproc, sequtils, strformat, strutils, sets]
 import std/[sugar, tables]
 
+import serial
+
 ## a target must define ‘enumerate_serial_devices‘ and ‘get_vid_pid‘
 
 when defined(linux):
@@ -228,3 +230,14 @@ proc program_device*(dev: Device, fw_path: string) =
   let prog_type = if ext == ".hex": "i" else: "e"
   let cmd = fmt"avrdude {progstr} -U flash:w:{fw_path}:{prog_type}"
   discard exec_cmd(cmd)
+
+
+proc touch_reset*(device: string, baud: int32) =
+  ## Opens and closes the passed serial port at the specified baud rate.
+  ## Some devices e.g. Arduino Nano Every, needs their serial interface to be
+  ## opened and closed at a specific baud rate to enter programming mode.
+  let port = newSerialPort(device)
+  port.open(baud, Parity.None, 8, StopBits.One)
+  os.sleep(1)
+  port.close()
+

@@ -10,4 +10,5 @@ bin           = @["avrman"]
 # Dependencies
 
 requires "nim >= 2.0.0"
+requires "serial == 1.2.0"
 
